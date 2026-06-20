@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple API Interaction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+        / / padding: 10 px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #responseLabel {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>API Interaction</h1>
+    <label for="textInput"></label><input type="text" id="textInput" placeholder="Enter text"/>
+    <button onclick="sendToApi()">Submit</button>
+    <div id="responseLabel">Response will appear here</div>
+</div>
+
+<script>
+    async function sendToApi() {
+        const inputText = document.getElementById("textInput").value;
+        const responseLabel = document.getElementById("responseLabel");
+
+        try {
+            const response = await fetch('http://localhost:5187', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query: inputText})
+            });
+
+            const data = await response.json();
+
+            console.log(data);
+
+            responseLabel.textContent = data.value || "Response received";
+        } catch (error) {
+            console.log(error);
+            responseLabel.textContent = "Error: Unable to connect to the API";
+        }
+    }
+</script>
+</body>
+</html>

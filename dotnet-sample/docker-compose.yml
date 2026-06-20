@@ -1,0 +1,19 @@
+﻿version: '3.9'
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5187:80" # Map port 5000 on the host to port 80 in the container
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - REDIS_CONNECTION=redis:6379
+    depends_on:
+      - redis
+
+  redis:
+    image: "redis/redis-stack:latest"
+    container_name: redis
+    ports:
+      - "6379:6379" # Map port 6379 on the host to 6379 in the container
