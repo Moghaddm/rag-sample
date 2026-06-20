@@ -7,7 +7,7 @@ Quick start
 -----------
 docker run -d -p 8000:8000 ghcr.io/chroma-core/chroma:0.4
 
-export OPENAI_API_KEY="aa-1GlVpvenkTyheyLbGfawLEPPaTh3Tnl7PMAmk6gHdAeslpoL"
+export OPENAI_API_KEY=""
 export OPENAI_BASE_URL="https://api.avalai.ir/v1"
 python main.py ingest docs/fa_qa.json
 python main.py ask                   # interactive
